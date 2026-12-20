@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parth Pathak | Cloud &amp; DevOps</title>
+<meta name="description" content="Parth Pathak: Cloud and DevOps. Certified Kubernetes Application Developer and 4x AWS Certified. Projects, articles and videos.">
+<meta name="theme-color" content="#1d0c2b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d0c2b'/><rect x='5' y='17' width='22' height='9' fill='%23ff6b57'/><rect x='5' y='6' width='10' height='9' fill='%23ffb454'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="game.css?v=15">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('port-theme')||'sunset'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#certificates">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav-name" href="#top">Parth Pathak</a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <nav id="nav-links" aria-label="Main">
+    <a href="#certificates">Certificates</a>
+    <a href="#projects">Projects</a>
+    <a href="#blog">Blog</a>
+    <a href="#videos">Videos</a>
+    <a href="#reels">On the mic</a>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="port" aria-hidden="true"></canvas>
+  <h1 class="hero-name" aria-label="Parth Pathak"><span>Parth</span><span>Pathak</span></h1>
+  <img class="hero-me" src="assets/hero-parth.webp" width="426" height="838" alt="Parth Pathak in a maroon and white jersey with headphones around the neck" fetchpriority="high">
+  <div class="hero-foot">
+    <p class="hero-line">I build cloud platforms that deploy themselves, and undo their own mistakes.</p>
+    <div class="hero-side">
+      <p>Cloud and DevOps. CKAD and 4x AWS Certified.</p>
+      <div class="actions">
+        <button class="btn" data-drive>Drive the port</button>
+        <a class="btn btn-line" href="#projects">See the projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yard" id="certificates">
+  <div class="wrap">
+    <div class="head"><h2>Kubernetes certified. AWS certified, four times.</h2></div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Two projects I'd walk you through</h2></div>
+
+    <article class="project">
+      <div class="project-text">
+        <h3>DustTrack</h3>
+        <p class="lead">At 2:13 AM I pushed a database migration and the release failed. By 2:30 the pipeline had put the old version back. I never typed a rollback command.</p>
+        <p>DustTrack helps cities decide which roads to clean first, using an AI model that reads road photos. It runs on Amazon EKS, built with Terraform. GitHub Actions only updates Git. Argo CD, inside the cluster, does the deploying.</p>
+        <dl class="facts">
+          <div><dt>Terraform modules</dt><dd>15</dd></div>
+          <div><dt>Network policies</dt><dd>13</dd></div>
+          <div><dt>Full platform build</dt><dd>&lt; 30 min</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="https://github.com/parth1234560/DustTrack-theProject" target="_blank" rel="noopener">View code</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/pulse/i-dont-deploy-kubernetes-git-does-parth-pathak-jboxc" target="_blank" rel="noopener">Read the story</a>
+        </div>
+      </div>
+      <div class="panel" id="replay">
+        <div class="panel-top">
+          <p class="clock" id="clock">2:30 AM</p>
+          <button class="btn btn-small" id="replay-btn">Replay the night</button>
+        </div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="project-text">
+        <h3>Blue-green on AWS</h3>
+        <p class="lead">A highly available AWS platform where every release gets its own fresh servers, and users only move across once those servers are healthy.</p>
+        <p>Terraform builds the network, private EC2 instances across Availability Zones and a Multi-AZ MySQL database. CodePipeline, CodeBuild and CodeDeploy ship each version. Secrets live in Secrets Manager, and access goes through Session Manager, so there is no open SSH.</p>
+        <dl class="facts">
+          <div><dt>Auto Scaling servers</dt><dd>2 to 4</dd></div>
+          <div><dt>Backups kept</dt><dd>7 days</dd></div>
+          <div><dt>Public servers</dt><dd>0</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="https://github.com/parth1234560/terraform-aws-ha-blue-green" target="_blank" rel="noopener">View code</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-top">
+          <p class="status" id="bg-status" role="status">All traffic on blue, version 1</p>
+          <button class="btn btn-small" id="ship-btn">Ship version 2</button>
+        </div>
+        <svg id="bg" viewBox="0 0 600 400" role="img" aria-label="Load balancer sending requests to the blue or green servers">
+          <path class="wire" d="M300 92 C300 170 150 150 150 232"/>
+          <path class="wire" d="M300 92 C300 170 450 150 450 232"/>
+          <g id="dots"></g>
+          <rect class="alb" x="190" y="36" width="220" height="56" rx="6"/>
+          <text x="300" y="71" class="svg-t" text-anchor="middle">Load balancer</text>
+          <g id="env-blue" class="env blue">
+            <rect x="40" y="232" width="220" height="132" rx="6"/>
+            <text x="150" y="268" text-anchor="middle" class="svg-t">Blue, version 1</text>
+            <rect class="srv" x="62" y="288" width="82" height="52" rx="3"/><rect class="srv" x="156" y="288" width="82" height="52" rx="3"/>
+            <text x="103" y="320" text-anchor="middle" class="svg-s">EC2</text><text x="197" y="320" text-anchor="middle" class="svg-s">EC2</text>
+          </g>
+          <g id="env-green" class="env green off">
+            <rect x="340" y="232" width="220" height="132" rx="6"/>
+            <text x="450" y="268" text-anchor="middle" class="svg-t">Green, version 2</text>
+            <rect class="srv" x="362" y="288" width="82" height="52" rx="3"/><rect class="srv" x="456" y="288" width="82" height="52" rx="3"/>
+            <text x="403" y="320" text-anchor="middle" class="svg-s">EC2</text><text x="497" y="320" text-anchor="middle" class="svg-s">EC2</text>
+          </g>
+        </svg>
+        <p class="panel-note">A simplified model of how a release works, not live data.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="wrap">
+    <div class="head"><h2>I write down what breaks</h2></div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="videos" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <h2>DevOps on YouTube</h2>
+      <a class="more" href="https://www.youtube.com/@parth_pathak_27" target="_blank" rel="noopener">Open my channel</a>
+    </div>
+    <div class="theatre">
+      <div>
+        <div class="player" id="player"></div>
+        <p class="now" id="now"></p>
+      </div>
+      <ul class="playlist" id="playlist"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="reels" id="reels">
+  <div class="wrap">
+    <div class="head">
+      <h2>On the mic</h2>
+      <a class="more" href="https://www.instagram.com/heyparthpathak/" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+    <p class="reach">The creators I've interviewed have <strong>1.9M+</strong> YouTube subscribers between them.</p>
+    <div class="talks" id="talks"></div>
+  </div>
+  <div class="reel-row" id="reel-row"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <img src="assets/parth-portrait.webp" width="1080" height="1440" loading="lazy" alt="Parth at a cafe table with a coffee">
+    <div>
+      <h2>I learn in public</h2>
+      <p class="lead">I'm studying B.Tech in Information Technology at KIET, Ghaziabad (2024 to 2028), and working towards platform engineering.</p>
+      <p>That means explaining Kubernetes to my class, taking the stage at DevVerse by GDG Cloud Noida, and asking engineers at CNCF and Grafana meetups the questions students want answered.</p>
+      <dl class="kit">
+        <div><dt>Cloud</dt><dd>AWS: VPC, EC2, EKS, RDS, S3, IAM, CloudWatch</dd></div>
+        <div><dt>Delivery</dt><dd>Terraform, GitHub Actions, Argo CD, Jenkins, CodePipeline</dd></div>
+        <div><dt>Containers</dt><dd>Kubernetes, Helm, Docker, Docker Compose</dd></div>
+        <div><dt>Foundations</dt><dd>Linux, networking, Python, Bash, Git</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for cloud or DevOps? Talk to me.</h2>
+    <a class="mail" id="mail" href="#"></a>
+    <ul class="links" id="links"></ul>
+  </div>
+</footer>
+
+<dialog id="cert-view" aria-label="Certificate">
+  <button class="btn btn-small" id="cert-close">Close</button>
+  <img id="cert-img" alt="">
+</dialog>
+
+<script src="script.js?v=15"></script>
+<script type="module" src="port.js?v=15"></script>
+<script type="module" src="game.js?v=15"></script>
+</body>
+</html>
