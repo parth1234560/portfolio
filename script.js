@@ -67,7 +67,7 @@ const ext = 'target="_blank" rel="noopener"';
 $("stack").innerHTML = CERTS.map((c, i) => {
   const btn = c.img ? `<button class="btn btn-small" data-cert="${i}">View certificate</button>` : "";
   const verify = c.verify ? `<a class="btn btn-small" href="${c.verify}" ${ext}>Verify</a>` : "";
-  const style = `style="--c:${c.color};--t:${c.text || "#fff"};--i:${i}"`;
+  const style = `style="--c:${c.color}"`;
   const meta = `<p>${c.by}${c.date ? `<br>${c.date}` : ""}</p>`;
   return c.wide
     ? `<article class="box wide" ${style}><div><h3>${c.name}</h3><div class="row">${meta}${btn}${verify}</div></div>
@@ -198,14 +198,12 @@ new IntersectionObserver(([e]) => {
   if (bgOn && !was) { last = performance.now(); requestAnimationFrame(frame); }
 }).observe($("bg"));
 
-/* containers drop in; the replay runs once when first seen */
+/* the replay runs once when first seen */
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   io.unobserve(e.target);
-  if (e.target.id === "replay") { if (!calm) replay(); }
-  else [...e.target.children].forEach((b) => b.classList.add("in"));
+  if (!calm) replay();
 }), { threshold: 0.12 });
-io.observe($("stack"));
 io.observe($("replay"));
 
 /* nav */
