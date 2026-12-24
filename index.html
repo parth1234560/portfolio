@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <link rel="stylesheet" href="game.css?v=15">
 <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('port-theme')||'sunset'}catch(e){}</script>
 </head>
@@ -42,7 +42,7 @@
       <div class="actions">
         <button class="btn" data-drive>Drive the port</button>
         <a class="btn btn-line" href="#projects">See the projects</a>
-        <a class="btn btn-line" href="assets/Parth_Pathak_DevOps_Resume.pdf" download="Parth_Pathak_DevOps_Resume.pdf">Download resume</a>
+        <a class="btn btn-line" href="assets/Parth_Pathak_DevOps_Resume.pdf" target="_blank" rel="noopener" data-resume>View resume</a>
       </div>
     </div>
   </div>
@@ -184,17 +184,43 @@
   <div class="wrap">
     <h2>Hiring for cloud or DevOps? Talk to me.</h2>
     <a class="mail" id="mail" href="#"></a>
-    <div class="resume"><a class="btn" href="assets/Parth_Pathak_DevOps_Resume.pdf" download="Parth_Pathak_DevOps_Resume.pdf">Download my resume (PDF)</a></div>
+    <div class="resume"><a class="btn" href="assets/Parth_Pathak_DevOps_Resume.pdf" target="_blank" rel="noopener" data-resume>View my resume</a></div>
     <ul class="links" id="links"></ul>
   </div>
 </footer>
+
+<dialog id="resume-view" aria-label="Resume of Parth Pathak">
+  <div class="resume-bar">
+    <a class="btn btn-small" href="assets/Parth_Pathak_DevOps_Resume.pdf" download="Parth_Pathak_DevOps_Resume.pdf">Download PDF</a>
+    <a class="btn btn-small btn-line" href="assets/Parth_Pathak_DevOps_Resume.pdf" target="_blank" rel="noopener">Open full size</a>
+    <button class="btn btn-small btn-line" id="resume-close">Close</button>
+  </div>
+  <div class="resume-scroll" tabindex="0" aria-label="Resume preview">
+    <div class="resume-page"><img src="assets/resume-preview.webp" width="1700" height="2405" loading="lazy" alt="Resume of Parth Pathak, Cloud and DevOps Engineer. Use Download PDF for a text version.">
+      <a href="mailto:pathakparthixc7503@gmail.com" target="_blank" rel="noopener" aria-label="Email pathakparthixc7503@gmail.com" style="left:33.41%;top:6.94%;width:22.98%;height:1.42%"></a>
+      <a href="https://www.linkedin.com/in/parth-pathak-741556217/" target="_blank" rel="noopener" aria-label="https://www.linkedin.com/in/parth-pathak-741556217/" style="left:13.43%;top:8.36%;width:29.20%;height:1.42%"></a>
+      <a href="https://github.com/parth1234560" target="_blank" rel="noopener" aria-label="https://github.com/parth1234560" style="left:43.40%;top:8.36%;width:18.83%;height:1.42%"></a>
+      <a href="https://parth1234560.github.io/portfolio/" target="_blank" rel="noopener" aria-label="https://parth1234560.github.io/portfolio/" style="left:63.01%;top:8.36%;width:23.56%;height:1.42%"></a>
+      <a href="https://www.linkedin.com/pulse/i-dont-deploy-kubernetes-git-does-parth-pathak-jboxc" target="_blank" rel="noopener" aria-label="https://www.linkedin.com/pulse/i-dont-deploy-kubernetes-git-does-parth-pathak-jboxc" style="left:42.14%;top:41.94%;width:8.96%;height:1.48%"></a>
+      <a href="https://github.com/parth1234560/DustTrack-theProject" target="_blank" rel="noopener" aria-label="https://github.com/parth1234560/DustTrack-theProject" style="left:58.63%;top:43.42%;width:33.94%;height:1.48%"></a>
+      <a href="https://github.com/parth1234560/terraform-aws-ha-blue-green" target="_blank" rel="noopener" aria-label="https://github.com/parth1234560/terraform-aws-ha-blue-green" style="left:50.22%;top:56.56%;width:39.50%;height:1.48%"></a>
+      <a href="https://www.instagram.com/reel/Df2OgzCqeNG/" target="_blank" rel="noopener" aria-label="https://www.instagram.com/reel/Df2OgzCqeNG/" style="left:67.45%;top:88.42%;width:9.53%;height:1.42%"></a>
+      <a href="https://www.linkedin.com/pulse/i-dont-deploy-kubernetes-git-does-parth-pathak-jboxc" target="_blank" rel="noopener" aria-label="https://www.linkedin.com/pulse/i-dont-deploy-kubernetes-git-does-parth-pathak-jboxc" style="left:41.72%;top:91.26%;width:5.42%;height:1.42%"></a>
+      <a href="https://www.linkedin.com/pulse/why-observability-matters-age-ai-parth-pathak-lk6gf/" target="_blank" rel="noopener" aria-label="https://www.linkedin.com/pulse/why-observability-matters-age-ai-parth-pathak-lk6gf/" style="left:49.71%;top:91.26%;width:9.75%;height:1.42%"></a>
+      <a href="https://www.youtube.com/@parth_pathak_27" target="_blank" rel="noopener" aria-label="https://www.youtube.com/@parth_pathak_27" style="left:80.72%;top:91.26%;width:6.76%;height:1.42%"></a>
+      <a href="https://www.youtube.com/shorts/jSegcT5YFSY" target="_blank" rel="noopener" aria-label="https://www.youtube.com/shorts/jSegcT5YFSY" style="left:74.20%;top:92.68%;width:12.06%;height:1.42%"></a>
+      <a href="https://youtu.be/k_Ly6udmNC0" target="_blank" rel="noopener" aria-label="https://youtu.be/k_Ly6udmNC0" style="left:56.13%;top:94.10%;width:12.84%;height:1.42%"></a>
+      <a href="https://www.youtube.com/shorts/VJ9RqSTl50I" target="_blank" rel="noopener" aria-label="https://www.youtube.com/shorts/VJ9RqSTl50I" style="left:18.85%;top:95.52%;width:12.06%;height:1.42%"></a>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="cert-view" aria-label="Certificate">
   <button class="btn btn-small" id="cert-close">Close</button>
   <img id="cert-img" alt="">
 </dialog>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 <script type="module" src="port.js?v=15"></script>
 <script type="module" src="game.js?v=15"></script>
 </body>

@@ -84,6 +84,15 @@ document.querySelectorAll("[data-cert]").forEach((b) => b.addEventListener("clic
 $("cert-close").onclick = () => $("cert-view").close();
 $("cert-view").onclick = (e) => { if (e.target === $("cert-view")) $("cert-view").close(); };
 
+/* resume: show it first, download from inside the preview */
+document.querySelectorAll("[data-resume]").forEach((a) => a.addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  $("resume-view").showModal();
+}));
+$("resume-close").onclick = () => $("resume-view").close();
+$("resume-view").onclick = (e) => { if (e.target === $("resume-view")) $("resume-view").close(); };
+
 $("posts").innerHTML = POSTS.map((p) => `<a class="post" href="${p.url}" ${ext}>
   <div class="pic"><img src="${p.img}" width="1100" height="619" loading="lazy" alt=""></div>
   <h3>${p.title}</h3><p>${p.text}</p><p>${p.date}</p><span class="go">Read on LinkedIn</span></a>`).join("");
