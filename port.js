@@ -3,7 +3,7 @@ import * as T from "./vendor/three.module.min.js";
 import { atmosphere, currentTheme } from "./world.js?v=15";
 
 const canvas = document.getElementById("port");
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = document.documentElement.dataset.motion === "calm";
 let renderer;
 try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch { canvas.remove(); }
 if (renderer) start();

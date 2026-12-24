@@ -61,7 +61,7 @@ const NIGHT = [
 /* ================================================ */
 
 const $ = (id) => document.getElementById(id);
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = document.documentElement.dataset.motion === "calm";
 const ext = 'target="_blank" rel="noopener"';
 
 $("stack").innerHTML = CERTS.map((c, i) => {
@@ -203,7 +203,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
   io.unobserve(e.target);
   if (!calm) replay();
-}), { threshold: 0.12 });
+}), { threshold: 0.45 });
 io.observe($("replay"));
 
 /* nav */

@@ -10,10 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="game.css?v=16">
-<link rel="stylesheet" href="motion.css?v=1">
-<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('port-theme')||'sunset'}catch(e){}</script>
+<link rel="stylesheet" href="motion.css?v=2">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('port-theme')||'sunset'}catch(e){}
+(()=>{let m=new URLSearchParams(location.search).get('motion');try{if(m)localStorage.setItem('motion',m);else m=localStorage.getItem('motion')}catch(e){}
+document.documentElement.dataset.motion=m==='full'||m==='calm'?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full'})()</script>
 </head>
 <body>
 <a class="skip" href="#certificates">Skip to content</a>
@@ -187,6 +189,7 @@
     <a class="mail" id="mail" href="#"></a>
     <div class="resume"><a class="btn" href="assets/Parth_Pathak_DevOps_Resume.pdf" target="_blank" rel="noopener" data-resume>View my resume</a></div>
     <ul class="links" id="links"></ul>
+    <button class="motion-toggle" id="motion-toggle">Turn motion off</button>
   </div>
 </footer>
 
@@ -221,9 +224,9 @@
   <img id="cert-img" alt="">
 </dialog>
 
-<script src="script.js?v=17"></script>
-<script src="motion.js?v=1"></script>
-<script type="module" src="port.js?v=15"></script>
+<script src="script.js?v=18"></script>
+<script src="motion.js?v=2"></script>
+<script type="module" src="port.js?v=16"></script>
 <script type="module" src="game.js?v=15"></script>
 </body>
 </html>

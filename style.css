@@ -9,7 +9,7 @@
   --display:"Big Shoulders Display",Impact,sans-serif;
   --body:"Figtree",system-ui,sans-serif;
   --pad:clamp(20px,4vw,56px);
-  --gap:clamp(88px,11vw,168px);
+  --gap:clamp(80px,8.5vw,128px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--ink)}
@@ -83,7 +83,6 @@ p{text-wrap:pretty;max-width:62ch}
 /* projects */
 .projects{padding:var(--gap) 0}
 .project{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(32px,5vw,80px);align-items:center}
-.project+.project{margin-top:var(--gap)}
 .project.flip{grid-template-columns:1.12fr 1fr}
 .flip .project-text{order:2}
 .project-text{display:grid;gap:20px;min-width:0}
@@ -228,7 +227,6 @@ dialog img{max-height:78vh;width:auto;margin:auto}
   .facts dd{font-size:1.9rem}
   .hero .btn{padding-inline:15px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
+/* calm: the visitor's system asks for less motion, or they turned it off in the footer */
+html[data-motion=calm]{scroll-behavior:auto}
+html[data-motion=calm] *,html[data-motion=calm] *::before,html[data-motion=calm] *::after{transition:none!important;animation:none!important}
